@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "Clock divider for Cécile: lets through one clock pulse every N",
   "keywords": ["cecile-module", "clock", "divider", "rhythm", "audioworklet"],
-  "repository": "github:t4sty/cecile-clock-divider",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t4sty-it/cecile-clock-divider.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": ["dist/processor.js"],
   "scripts": {

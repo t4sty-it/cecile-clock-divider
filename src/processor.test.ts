@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 // Runs the built bundle the way Cécile does: as plain source (no imports or
-// exports), in a scope that provides AudioWorkletProcessor and
+// exports), in a scope that provides AudioWorkletProcessor, sampleRate and
 // registerProcessor. Generic checks first; add the module's own below.
 
 type Processor = {
@@ -21,14 +21,16 @@ const numbers = manifest.params.filter(p => p.dataType == 'number')
 
 let Ctor: new () => Processor
 let name = ''
+const SAMPLE_RATE = 48000
 
 beforeAll(async () => {
   await Bun.$`bun run build`.cwd(root).quiet()
   const source = readFileSync(join(root, manifest.main), 'utf8')
   expect(source).not.toMatch(/^\s*(import|export)\b/m)
-  new Function('AudioWorkletProcessor', 'registerProcessor', source)(
+  new Function('AudioWorkletProcessor', 'registerProcessor', 'sampleRate', source)(
     class {},
     (n: string, C: typeof Ctor) => { name = n; Ctor = C },
+    SAMPLE_RATE,
   )
 })
 

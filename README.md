@@ -44,7 +44,6 @@ bun install
 bun run dev       # rebuilds on change and serves the module on localhost, from port 5174
 bun test          # the divider, and the built processor run as Cécile runs it
 bun run build     # src/ → dist/processor.js, the single file Cécile loads
-npm publish --access public   # typechecks, tests and builds first
 ```
 
 With `bun run dev` running, `#import http://localhost:5174 as divider` in Cécile loads the
@@ -52,5 +51,6 @@ local build; run the import again after a change to reload it. If 5174 is taken,
 another module's dev server, it picks the next free port and prints the `#import` to use
 (`PORT=…` forces one).
 
-`dist/` isn't committed: Cécile fetches modules from npm (through jsDelivr or unpkg), and
+To publish, `npm publish`: `prepublishOnly` typechecks, tests and builds first. `dist/`
+isn't committed: Cécile fetches modules from npm (through jsDelivr or unpkg), and
 `prepublishOnly` builds it into the package.
